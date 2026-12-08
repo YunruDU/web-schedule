@@ -247,9 +247,12 @@
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .srcbar label.btn:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
   body.drag .wrap { outline: 3px dashed var(--blue); outline-offset: 6px; }
+  /* 只看主視覺案與實際流程：網站案相關的區塊不顯示（改 ONLY_CIS_MY 可切換） */
+  body.only .web-only { display: none !important; }
 </style>
 
 <div class="wrap">
+<script>document.body.classList.add("only");</script>
   <header>
     <h1>網站評估時程 <small class="pc">（請用電腦看）</small></h1>
     <p class="sub">從需求說明書、招標到 #F Final 版的網站案時程，並對照主視覺案。下方表格的空格都可以改：填「起」或「迄」就把那一步釘在那天，填「天數」就自動往後推；圖和日期會一起更新。</p>
@@ -257,7 +260,7 @@
 
   <div class="sheetmsg" id="sheetMsg" role="status" hidden></div>
 
-  <div class="srcbar">
+  <div class="srcbar web-only">
     <label class="field" for="verSel"><b>需求書版本</b>
       <select id="verSel">
         <option value="sheet" id="optSheet">Google 共編試算表</option>
@@ -288,9 +291,9 @@
     <span class="hint">「匯出 Excel」會把畫面上目前的時程（含網頁上改過的天數、日期與設定）存成共用版格式，改完可以再「載入 Excel」。放在 Google 雲端硬碟的話：Google 試算表選「檔案 → 下載 → Microsoft Excel (.xlsx)」再載入；也可以把檔案直接拖進這個頁面。</span>
   </div>
 
-  <div class="chips" id="chips"></div>
+  <div class="chips web-only" id="chips"></div>
 
-  <div class="wait top" role="group" aria-label="第一階段要不要等主視覺">
+  <div class="wait top web-only" role="group" aria-label="第一階段要不要等主視覺">
     <b>網站第一階段要不要等主視覺（CIS）完成？</b>
     <label><input type="radio" name="cisWait" id="w-no" data-g="cisWait" value="no">不需等待，決標後直接開始</label>
     <label><input type="radio" name="cisWait" id="w-yes" data-g="cisWait" value="yes">需等待：主視覺完成後才進入第一階段</label>
@@ -314,7 +317,7 @@
         <option value="3">3 倍</option>
       </select>
     </label>
-    <label class="field" for="g-subs">細項（招標分軌）
+    <label class="field web-only" for="g-subs">細項（招標分軌）
       <select id="g-subs">
         <option value="off">收合</option>
         <option value="on">展開</option>
@@ -329,14 +332,14 @@
   </div>
 
   <div class="legend" id="ganttLegend">
-    <span><i class="lg" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></i>網站廠商做的</span>
-    <span><i class="lg" style="background:var(--teal-bg);border:1.5px solid var(--teal)"></i>本院做的</span>
+    <span class="web-only"><i class="lg" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></i>網站廠商做的</span>
+    <span class="web-only"><i class="lg" style="background:var(--teal-bg);border:1.5px solid var(--teal)"></i>本院做的</span>
     <span><i class="lg" style="background:var(--violet-bg);border:1.5px solid var(--violet)"></i>主視覺案</span>
     <span><i class="lg" style="background:var(--band)"></i>年底</span>
     <span><i class="lg" style="background:var(--band-hol)"></i>春節</span>
-    <span><i class="lg" style="border-top:2px dashed var(--red);height:0"></i>目標上線日</span>
-    <span>△ 里程碑　▲ 評選會　#1＝首發版　#F＝Final 版</span>
-    <span><i class="lg" style="background:var(--amber-bg);border:1.5px dashed var(--amber)"></i>橘色虛線＝需求書沒寫、先估計的天數</span>
+    <span class="web-only"><i class="lg" style="border-top:2px dashed var(--red);height:0"></i>目標上線日</span>
+    <span class="web-only">△ 里程碑　▲ 評選會　#1＝首發版　#F＝Final 版</span>
+    <span class="web-only"><i class="lg" style="background:var(--amber-bg);border:1.5px dashed var(--amber)"></i>橘色虛線＝需求書沒寫、先估計的天數</span>
     <span>點圖上的框或標註，會跳到下方表格，看那一段在做什麼。</span>
   </div>
 
@@ -347,7 +350,7 @@
         <option value="build">放大建置期（115/8 – 116/10）</option>
       </select>
     </label>
-    <label class="field" for="g-target">目標上線日 <input type="date" id="g-target" class="set"></label>
+    <label class="field web-only" for="g-target">目標上線日 <input type="date" id="g-target" class="set"></label>
     <label class="field" for="g-cisAward">主視覺決標日 <input type="date" id="g-cisAward" class="set"></label>
     <label class="field" for="g-cisBasic">主視覺基本設計完成 <input type="date" id="g-cisBasic" class="set"></label>
     <label class="field" for="g-cisFinal">CIS 定稿日（應用設計完成） <input type="date" id="g-cisFinal" class="set"></label>
@@ -362,7 +365,7 @@
     <div class="tbl"><table id="chgTable"></table></div>
   </section>
 
-  <aside class="issues" aria-labelledby="issuesTitle">
+  <aside class="issues web-only" aria-labelledby="issuesTitle">
     <h2 id="issuesTitle">可能的問題</h2>
     <div id="evalBody"></div>
     <ol id="issuesList"></ol>
@@ -380,13 +383,13 @@
     <div class="tbl"><table id="prepTable"></table></div>
   </section>
 
-  <div class="srclegend" aria-label="時間來源顏色">
+  <div class="srclegend web-only" aria-label="時間來源顏色">
     <span><b style="margin-right:.5rem">時間來源</b></span>
     <span><i class="srcm srcm-spec"></i>需求書寫的期限</span>
     <span><i class="srcm srcm-set"></i>本院設定</span>
     <span><i class="srcm srcm-ai"></i>需求書沒寫、先估計（可改）</span>
   </div>
-  <div class="tbl"><table id="tbl"></table></div>
+  <div class="tbl web-only"><table id="tbl"></table></div>
   <dialog id="addDlg" aria-labelledby="addTitle">
     <form method="dialog" id="addForm">
       <h3 id="addTitle">新增步驟</h3>
@@ -406,7 +409,7 @@
   </dialog>
   <button type="button" class="totop" id="toTop" hidden>↑ 回到圖</button>
 
-  <div class="notes">
+  <div class="notes web-only">
     <section id="cis-notes">
       <h2>第一階段的 3 款網站風格，需要主視覺定稿嗎？</h2>
       <ul id="cisNote"></ul>
@@ -833,6 +836,8 @@ function compute() {
 
 /* ============ 畫圖（SVG） ============ */
 const NS = "http://www.w3.org/2000/svg";
+const ONLY_CIS_MY = true;   /* true＝只顯示 ② 主視覺案與 ③ 實際流程（網站案 ① 不畫）；改成 false 就恢復完整版 */
+if (!ONLY_CIS_MY) document.body.classList.remove("only");
 const SHOW_PREP = false;   /* 「本院準備」（圖上第 ③ 軌與準備清單）先不顯示；要顯示改成 true */
 const L = 30; let R = 1220, V0, V1;
 const X = d => L + Math.max(0, Math.min(1, diff(V0, d) / diff(V0, V1))) * (R - L);
@@ -847,14 +852,14 @@ function draw(r) {
   R = W - 20;
   const my = SHOW_PREP || !MY_ON ? [] : myItems(r), SHOW3 = SHOW_PREP || my.length > 0;
   const expand = st.g.subs === "on";
-  const tSteps = expand ? STEPS.filter(x => !x.sec && x.tender && r[x.id] && !r[x.id].skipped && r[x.id].s < V1) : [];
+  const tSteps = expand && !ONLY_CIS_MY ? STEPS.filter(x => !x.sec && x.tender && r[x.id] && !r[x.id].skipped && r[x.id].s < V1) : [];
   const LANE = 17, extra = tSteps.length ? tSteps.length * LANE + 30 : 0;   /* 展開後多出來的高度 */
   const myL = myLanes(my), ROW3 = 18, extra3 = Math.max(0, myL.height - 118);   /* ③ 支線排不下就把圖拉高 */
-  const VH = (SHOW3 ? 760 : 545) + extra + extra3;
+  const VH = ONLY_CIS_MY ? (SHOW3 ? 470 : 258) + extra3 : (SHOW3 ? 760 : 545) + extra + extra3;
   svg.setAttribute("viewBox", "0 0 " + W + " " + VH);
   svg.style.width = (zoom * 100) + "%";
   svg.style.minWidth = (68 * zoom) + "rem";
-  const Y = 255, YC = 430 + extra, Y3 = 630 + extra, AX = (SHOW3 ? 712 : 500) + extra + extra3;
+  const Y = 255, YC = ONLY_CIS_MY ? 140 : 430 + extra, Y3 = ONLY_CIS_MY ? 340 : 630 + extra, AX = ONLY_CIS_MY ? (SHOW3 ? 422 : 210) + extra3 : (SHOW3 ? 712 : 500) + extra + extra3;
   const g = (cls) => { const e = sv("g", cls ? { class: cls } : {}); svg.append(e); return e; };
   const bands = g(), grid = g(), lines = g(), boxes = g(), marks = g(), labels = g();
 
@@ -876,9 +881,9 @@ function draw(r) {
   band("2027-02-04", "2027-02-10", "var(--band-hol)", "春節");
 
   /* 主線（白板那條長箭頭） */
-  lines.append(sv("text", { x: L, y: 66, "font-size": 17, "font-weight": 700, fill: "var(--blue)" }, "① 網站案"));
-  lines.append(sv("line", { x1: L, x2: R - 4, y1: Y, y2: Y, stroke: "var(--blue)", "stroke-width": 1.6 }));
-  lines.append(sv("path", { d: `M${R - 10} ${Y - 5} L${R} ${Y} L${R - 10} ${Y + 5}`, fill: "none", stroke: "var(--blue)", "stroke-width": 1.6 }));
+  if (!ONLY_CIS_MY) lines.append(sv("text", { x: L, y: 66, "font-size": 17, "font-weight": 700, fill: "var(--blue)" }, "① 網站案"));
+  if (!ONLY_CIS_MY) lines.append(sv("line", { x1: L, x2: R - 4, y1: Y, y2: Y, stroke: "var(--blue)", "stroke-width": 1.6 }));
+  if (!ONLY_CIS_MY) lines.append(sv("path", { d: `M${R - 10} ${Y - 5} L${R} ${Y} L${R - 10} ${Y + 5}`, fill: "none", stroke: "var(--blue)", "stroke-width": 1.6 }));
 
   /* 拉線標註：每個項目拉一條線到上方，寫「名稱 起–迄」，自動分層避免重疊 */
   const makeCallouts = (baseY, gap) => {
@@ -911,7 +916,7 @@ function draw(r) {
     labels.append(sv("text", { x: x0, y: y0 + lvl * 15, "font-size": 11, fill: color }, text));
   };
 
-  { /* 招標整段畫成一個框 */
+  if (!ONLY_CIS_MY) { /* 招標整段畫成一個框 */
     const x0 = X(r.t1a.s), x1 = X(add(r.t6.e, 1)), months = Math.round(diff(r.t1a.s, r.t6.e) / 30.4 * 10) / 10;
     boxes.append(sv("rect", { x: x0, y: Y - 10, width: x1 - x0, height: 20, rx: 2, fill: "var(--teal-bg)", stroke: "var(--amber)", "stroke-width": 1.4, "stroke-dasharray": "3 2", "data-go": "sec-tender", tabindex: 0, role: "button", "aria-label": "招標：跳到說明" }));
     const t = "招標 " + months + " 個月";
@@ -933,7 +938,7 @@ function draw(r) {
     }
   }
   STEPS.forEach((x, i) => {
-    if (x.sec) return;
+    if (x.sec || ONLY_CIS_MY) return;
     const q = r[x.id], x0 = X(q.s), x1 = Math.max(X(add(q.e, 1)), x0 + 2);
     if (q.s >= V1 || q.skipped) return;
     const aiTag = "", aiCol = c => x.src === "ai" ? "var(--amber)" : c;
@@ -985,13 +990,16 @@ function draw(r) {
     marks.append(sv("path", { d: `M${x} ${Y + 12} L${x + 6} ${Y + 22} L${x - 6} ${Y + 22} Z`, fill: "none", stroke: color, "stroke-width": 1.4 }));
     placeBelow(x, text, color, Y + 38);
   };
+  if (!ONLY_CIS_MY) {
   flag(r.rfp.s, "起 " + roc(r.rfp.s), "var(--blue)");
   flag(r.rfp.e, "需求書定稿 " + roc(r.rfp.e), "var(--blue)");
   flag(r.award, "決標 " + roc(r.award), "var(--blue)");
   flag(r.launch, "#1 首發版上線 " + roc(r.launch), r.gap > 0 ? "var(--red)" : "var(--green)");
   flag(r.anniv, "#F Final 版 " + roc(r.anniv), "var(--ink)");
+  }
 
   /* 目標上線線與緩衝括號 */
+  if (!ONLY_CIS_MY) {
   const xt = X(r.target), xl = X(r.launch);
   lines.append(sv("line", { x1: xt, x2: xt, y1: 44, y2: AX, stroke: "var(--red)", "stroke-width": 1.4, "stroke-dasharray": "5 4" }));
   labels.append(sv("text", { x: xt + 4, y: 54, "font-size": 11.5, fill: "var(--red)", "font-weight": 700 }, "目標上線 " + roc(r.target)));
@@ -1001,6 +1009,8 @@ function draw(r) {
     lines.append(sv("path", { d: `M${a} ${yb - 7} L${a} ${yb} L${b} ${yb} L${b} ${yb - 7}`, fill: "none", stroke: col, "stroke-width": 1.6 }));
     labels.append(sv("text", { x: (a + b) / 2, y: yb + 15, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: col },
       r.gap > 0 ? "落後 " + r.gap + " 天" : "buffer " + (-r.gap) + " 天"));
+  }
+
   }
 
   /* 主視覺線 */
@@ -1037,9 +1047,11 @@ function draw(r) {
     lines.append(sv("path", { d: `M${x1} ${YC - 11} C ${x1} ${YC - 60}, ${x2} ${Y + 60}, ${x2} ${Y + 11}`, fill: "none", stroke: col, "stroke-width": solid ? 1.8 : 1.2, "stroke-dasharray": solid ? "none" : "4 3" }));
     lines.append(sv("path", { d: `M${x2 - 4} ${Y + 19} L${x2} ${Y + 11} L${x2 + 4} ${Y + 19}`, fill: "none", stroke: col, "stroke-width": 1.2 }));
   };
+  if (!ONLY_CIS_MY) {
   if (r.cisWait) dep(r.cisProvide, r.s1a.s, true, true);
   else dep(r.cisBasic, r.s1a.s, r.cisBasic <= r.s1a.s);
   dep(r.cisFinal, r.s2.s, r.cisFinal <= r.s2.s);
+  }
 
   /* ③ 本院準備：內容準備（估計）＋上線前要先做的事（最晚完成日，前面的細條是估計的前置時間） */
   if (SHOW_PREP) {
@@ -1417,26 +1429,29 @@ function drawCal(r) {
   const my = SHOW_PREP || !MY_ON ? [] : myItems(r).filter(x => !x.nodate), lix = laneIdx(my);
   const items = [], ms = new Map();
   const mark = (d, lab, col, go) => { if (!d) return; const k = iso(d); if (!ms.has(k)) ms.set(k, []); ms.get(k).push({ lab, col, go }); };
+  const RC = ONLY_CIS_MY ? 0 : 1, RM = RC + 1;   /* 月曆列：主視覺、實際流程 */
   STEPS.forEach(x => {
-    if (x.sec) return;
+    if (x.sec || ONLY_CIS_MY) return;
     const q = r[x.id]; if (!q || q.skipped || !q.s) return;
     const agency = x.tender || x.acc || x.id === "rfp" || x.id === "visit";
     items.push({ s: q.s, e: q.e, row: 0, col: agency ? "var(--teal)" : "var(--blue)", name: "網站案：" + x.name, go: "row-" + x.id });
     if (x.ms) mark(q.s, x.short || x.name, "var(--teal)", "row-" + x.id);
   });
+  if (!ONLY_CIS_MY) {
   mark(r.award, "決標", "var(--blue)", "row-t6");
   mark(r.launch, "#1 上線", r.gap > 0 ? "var(--red)" : "var(--green)", null);
   if (iso(r.target) !== iso(r.launch)) mark(r.target, "目標上線", "var(--red)", null);
   mark(r.anniv, "#F Final", "var(--ink)", null);
+  }
   const cisT0 = cisOK() && CIS.tenderStart ? D(CIS.tenderStart) : null;
-  if (cisT0 && cisT0 < r.cisAward) items.push({ s: cisT0, e: r.cisAward, row: 1, col: "var(--violet)", name: "主視覺：招標", go: "cis-notes" });
-  items.push({ s: add(r.cisAward, 1), e: r.cisBasic, row: 1, col: "var(--violet)", name: "主視覺：基本設計", go: "cis-notes" });
-  items.push({ s: add(r.cisBasic, 1), e: r.cisFinal, row: 1, col: "var(--violet)", name: "主視覺：應用設計", go: "cis-notes" });
+  if (cisT0 && cisT0 < r.cisAward) items.push({ s: cisT0, e: r.cisAward, row: RC, col: "var(--violet)", name: "主視覺：招標", go: "cis-notes" });
+  items.push({ s: add(r.cisAward, 1), e: r.cisBasic, row: RC, col: "var(--violet)", name: "主視覺：基本設計", go: "cis-notes" });
+  items.push({ s: add(r.cisBasic, 1), e: r.cisFinal, row: RC, col: "var(--violet)", name: "主視覺：應用設計", go: "cis-notes" });
   mark(r.cisAward, "CIS 決標", "var(--violet)", "cis-notes");
   mark(r.cisFinal, "CIS 定稿", "var(--violet)", "cis-notes");
   const myName = MY_TITLE || "我的流程";
-  my.forEach(x => { const i = lix.get(x.lane || "") || 0; items.push({ s: x.s, e: x.e, row: 2 + i, col: laneCol(i), name: myName + (x.lane ? "（" + x.lane + "）" : "") + "：" + x.name, go: "my-" + x.k, my: true }); });
-  const rows = 2 + lix.size, today = iso(D(TODAY));
+  my.forEach(x => { const i = lix.get(x.lane || "") || 0; items.push({ s: x.s, e: x.e, row: RM + i, col: laneCol(i), name: myName + (x.lane ? "（" + x.lane + "）" : "") + "：" + x.name, go: "my-" + x.k, my: true }); });
+  const rows = RM + lix.size, today = iso(D(TODAY));
   let h = "";
   for (let m = new Date(V0.getFullYear(), V0.getMonth(), 1); m < V1; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
     h += '<section class="cal-m"><h3>' + (m.getMonth() + 1) + ' 月　<small>民國 ' + (m.getFullYear() - 1911) + ' 年</small></h3><div class="cal-g">' +
@@ -1446,7 +1461,7 @@ function drawCal(r) {
       let bars = "";
       for (let row = 0; row < rows; row++) {
         const it = act.find(a => a.row === row);
-        bars += it ? '<i class="' + (it.my ? "my " : "") + (iso(it.s) === k ? "s " : "") + (iso(it.e) === k ? "e" : "") + '" style="background:' + it.col + '"></i>' : '<i' + (row >= 2 ? ' class="my"' : '') + '></i>';
+        bars += it ? '<i class="' + (it.my ? "my " : "") + (iso(it.s) === k ? "s " : "") + (iso(it.e) === k ? "e" : "") + '" style="background:' + it.col + '"></i>' : '<i' + (row >= RM ? ' class="my"' : '') + '></i>';
       }
       const go = (mk.find(x => x.go) || {}).go || (act.find(a => a.row === 0) || act[0] || {}).go;
       const tip = [rocW(d) + (hol ? " " + hol : ""), ...mk.map(x => "◎ " + x.lab), ...act.map(a => a.name)].join("\n");
@@ -1457,7 +1472,7 @@ function drawCal(r) {
     h += '</div></section>';
   }
   box.innerHTML = h;
-  const lg = [["var(--blue)", "網站案・廠商做的"], ["var(--teal)", "網站案・本院做的"], ["var(--violet)", "主視覺案"]]
+  const lg = (ONLY_CIS_MY ? [] : [["var(--blue)", "網站案・廠商做的"], ["var(--teal)", "網站案・本院做的"]]).concat([["var(--violet)", "主視覺案"]])
     .concat([...lix.keys()].map((k, i) => [laneCol(i), myName + (k ? "（" + (/^\d+$/.test(k) ? "③-" + k : k) + "）" : "")]));
   document.getElementById("calLegend").innerHTML = lg.map(([c, t]) => '<span><i class="lg" style="background:' + c + ';height:.35rem"></i> ' + esc3(t) + '</span>').join("") +
     '<span><i class="lg" style="background:var(--cal-off)"></i> 週末・國定假日</span><span>圈起來的日期＝里程碑</span><span>滑鼠移到日期上看當天在做什麼，點一下跳到下方表格</span>';
